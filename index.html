@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Fix Hover h2</title>
+  <style>
+    /* make Main1 the positioning context and keep image behind overlays */
+    .Main1{
+      margin: 0;
+      width: 100vw;
+      height: 100vh;
+      background-color: blueviolet;
+      position: relative;    /* <-- important */
+      overflow: hidden;
+    }
+
+    /* main image fills the container and stays behind overlays */
+    #main_image{
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      position: absolute;
+      left: 0;
+      top: 0;
+      z-index: 0;
+      pointer-events: none; /* allow pointer events to reach overlays */
+    }
+
+    .sub1{
+      position: absolute;
+      right: 10px;
+      top: 30px;
+      background-color: transparent;
+      z-index: 5;
+    }
+    .sub1 img{ width: 150px; }
+
+    .sub2{
+      position: absolute;
+      left: 40px;
+      top: 10px;
+      z-index: 5;
+    }
+    .sub2 img{ width: 200px; }
+
+    .sub3{
+      font-size: x-large;
+      position: absolute;
+      left: 50px;
+      top: 200px;
+      color: silver;
+      z-index: 5;
+    }
+    .sub3 td{ padding-bottom: 40px; }
+    .sub3 td:hover{
+      padding-left: 30px;
+      color: red;
+      transition: all 1s ease;
+    }
+    /* keep the rest of your CSS the same except update these rules */
+
+    .sub4{
+      position: absolute;
+      font-size: medium;
+      top: 400px;
+      right: 42%;
+      z-index: 10;
+      pointer-events: auto;
+  /* remove overflow constraints if you had any clipping on parent */
+    }
+
+    .sub4 h2 {
+      margin: 0;
+      padding-left: 0;
+      opacity: 0.5;
+      display: inline-block;                     /* allow transforms and smooth motion */
+      transition: opacity 0.35s ease, transform 0.35s ease;
+      transform: translateX(0);                   /* start position */
+      will-change: transform, opacity;            /* hint for smoother animation */
+      cursor: default;
+    }
+
+    .sub4 h2:hover {
+      opacity: 1;
+      transform: translateX(30px);                /* reliably move 30px to the right */
+    }
+
+  </style>
+</head>
+<body>
+  <div class="Main1">
+    <img src="https://cdna.artstation.com/p/assets/images/images/027/383/850/large/ashu-malik-new-bugati011.jpg?1591373160"
+         id="main_image" alt="background">
+
+    <div class="sub1">
+      <img src="https://www.pngplay.com/wp-content/uploads/13/Bugatti-Logo-Transparent-Image.png" alt="" >
+    </div>
+
+    <div class="sub2">
+      <img src="https://pngimg.com/d/bugatti_PNG99579.png" alt="">
+    </div>
+
+    <div class="sub3">
+      <table>
+        <tr><td>Home</td></tr>
+        <tr><td>Model</td></tr>
+        <tr><td>Year</td></tr>
+        <tr><td>Price</td></tr>
+      </table>
+    </div>
+
+    <div class="sub4">
+      <h2>Bharath Reddy</h2>
+    </div>
+  </div>
+</body>
+</html>
